@@ -307,8 +307,7 @@ def merge_annotations():
 
 
 def main():
-    print(
-        f"""
+    print(f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║                AIRCRAFT 3D PYVISTA OBB 40K                  ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -317,8 +316,7 @@ Dataset: {OUTPUT_DIR}
 Rendering: PyVista high-quality 3D with proper annotations
 Splits: train/val/test with COCO-style JSON annotations
 ══════════════════════════════════════════════════════════════
-"""
-    )
+""")
 
     # Create the single batch script
     create_single_batch_script()
@@ -354,8 +352,7 @@ Splits: train/val/test with COCO-style JSON annotations
         elapsed = time.time() - start_time
         progress_pct = (current_scenes / total_target_scenes) * 100
 
-        print(
-            f"""
+        print(f"""
 ┌─────────────────────────────────────────┐
 │ Batch #{batch_count} - {current_split.upper()} split        │
 ├─────────────────────────────────────────┤
@@ -363,8 +360,7 @@ Splits: train/val/test with COCO-style JSON annotations
 │ Images: {state['total_generated']:,} created          │
 │ Current: {split_progress} {current_split} scenes       │
 │ Time: {elapsed/60:.1f} minutes elapsed          │
-└─────────────────────────────────────────┘"""
-        )
+└─────────────────────────────────────────┘""")
 
         # Run batch
         print("🚀 Running batch generation...", end=" ")
@@ -402,8 +398,7 @@ Splits: train/val/test with COCO-style JSON annotations
     total_final_images = final_state["total_generated"]
     final_time = (time.time() - start_time) / 60
 
-    print(
-        f"""
+    print(f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║                     GENERATION SUMMARY                      ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -416,8 +411,7 @@ Splits: train/val/test with COCO-style JSON annotations
 📁 Output directory: {OUTPUT_DIR}/
 📋 Annotations: COCO-style JSON with oriented bounding boxes
 ══════════════════════════════════════════════════════════════
-"""
-    )
+""")
 
     # Clean up
     if os.path.exists("generate_single_batch_obb.py"):

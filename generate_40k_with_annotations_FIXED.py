@@ -256,15 +256,13 @@ def merge_annotations():
 
 
 def main():
-    print(
-        f"""
+    print(f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║                 FIXED AIRCRAFT 3D DATASET 40K               ║
 ╚══════════════════════════════════════════════════════════════╝
 Dataset: {OUTPUT_DIR}
 Fixed: Proper annotation handling guaranteed
-"""
-    )
+""")
 
     create_single_batch_script()
 
@@ -310,8 +308,7 @@ Fixed: Proper annotation handling guaranteed
     final_state = load_state()
     final_time = (time.time() - start_time) / 60
 
-    print(
-        f"""
+    print(f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║                     GENERATION SUMMARY                      ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -322,8 +319,7 @@ Fixed: Proper annotation handling guaranteed
 ⏱️  Time: {final_time:.1f} minutes
 📁 Output: {OUTPUT_DIR}/
 📋 Annotations: GUARANTEED INCLUDED
-"""
-    )
+""")
 
     # Clean up
     if os.path.exists("generate_single_batch_FIXED.py"):
