@@ -15,7 +15,7 @@ Thank you for your interest in contributing to the Aircraft Dataset Generator! T
 
 ### Prerequisites
 
-- Python 3.9 or higher
+- Python 3.10 or higher
 - Git
 - Virtual environment (recommended)
 

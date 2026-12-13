@@ -398,7 +398,7 @@ output/
 
 **Core Dependencies:**
 
-- Python 3.9+
+- Python 3.10+
 - PyVista 0.40+
 - NumPy, Pillow, OpenCV
 - Trimesh, SciPy
