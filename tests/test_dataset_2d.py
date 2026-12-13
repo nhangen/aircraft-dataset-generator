@@ -6,6 +6,7 @@ import shutil
 import tempfile
 import unittest
 
+import numpy as np
 from PIL import Image
 
 from aircraft_toolkit.core.dataset_2d import Dataset2D
@@ -189,6 +190,7 @@ class TestDataset2D(unittest.TestCase):
         multi_dataset = Dataset2D(
             aircraft_types=["F15", "B52", "C130"], num_samples=6, image_size=(32, 32)
         )
+        np.random.seed(0)
 
         results = multi_dataset.generate(
             output_dir=self.temp_dir,
@@ -204,9 +206,8 @@ class TestDataset2D(unittest.TestCase):
 
         aircraft_types_found = set(ann["aircraft_type"] for ann in annotations)
 
-        # Should have at least one of each type (probabilistically)
-        # Note: This test might occasionally fail due to randomness
-        # In practice, with 6 samples and 3 types, we should see variety
+        # Types are drawn at random; the seed above makes the draw repeatable
+        # (unseeded, all 6 samples matched about 1 run in 243).
         self.assertGreater(len(aircraft_types_found), 1)
 
 
